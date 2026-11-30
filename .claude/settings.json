@@ -16,7 +16,9 @@
       "TaskUpdate",
       "TaskList",
       "TaskGet",
-      "TaskStop"
+      "TaskStop",
+      "mcp__Notion"
+    ]
     ]
   },
   "enableAllProjectMcpServers": true
