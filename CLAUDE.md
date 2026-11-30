@@ -15,6 +15,10 @@ Quando o projeto for inicializado, atualize este arquivo com:
 - a arquitetura geral (por exemplo: de onde vêm os dados de Pokémon, como estão organizadas a UI e as camadas de dados e estado);
 - as convenções que valem para o fluxo automatizado de desenvolvimento.
 
+## Fluxo de PR
+
+O repositório tem auto-merge habilitado. O dono do projeto autoriza: sempre que as modificações estiverem validadas (build, lint e testes passando, quando existirem), abra o PR para a `main` sem perguntar e ative o auto-merge (`gh api -X PUT repos/GigasProgramante/Pokedex-Teste-AI/pulls/{n}/ccr/auto_merge -f merge_method=squash`). Não faça merge de mudanças não validadas.
+
 ## Memória de longo prazo (Notion Memory)
 
 O dono do projeto autoriza o uso do Notion Memory (conector Notion) como memória de longo prazo deste projeto, incluindo guardar, atualizar e apagar memórias sem pedir confirmação a cada vez, seguindo os critérios abaixo. Leia `notion://docs/memory` (via `notion-fetch`) antes do primeiro uso na sessão.
