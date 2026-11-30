@@ -6,14 +6,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Pokedex-Teste-AI é um experimento para ver até onde dá para ir desenvolvendo uma Pokédex usando o máximo possível de inteligência artificial e, depois, criar um fluxo automatizado de desenvolvimento e manutenção.
 
-## Estado atual
+## Stack
 
-O repositório ainda está vazio: só existe o `README.md`. Ainda não foram definidos stack, gerenciador de pacotes, comandos de build, lint ou testes, nem arquitetura.
+Aplicação web Laravel 13 (PHP 8.3+) na raiz do repositório, com banco SQLite (`database/database.sqlite`, ignorado pelo git). Frontend padrão do Laravel: Blade + Vite + Tailwind 4. Por enquanto é só o esqueleto; as funcionalidades da Pokédex ainda serão especificadas.
 
-Quando o projeto for inicializado, atualize este arquivo com:
-- os comandos de build, lint e testes (incluindo como rodar um único teste);
-- a arquitetura geral (por exemplo: de onde vêm os dados de Pokémon, como estão organizadas a UI e as camadas de dados e estado);
-- as convenções que valem para o fluxo automatizado de desenvolvimento.
+Sessão, cache e fila usam o driver `database` (tabelas criadas pelas migrations padrão), então as migrations precisam rodar antes de subir a aplicação ou os testes de feature que tocam nesses recursos.
+
+## Comandos
+
+```bash
+composer setup                      # instala dependências, cria .env, gera chave, migra e builda o front
+touch database/database.sqlite && php artisan migrate   # preparar banco manualmente
+php artisan serve                   # servidor local (http://127.0.0.1:8000)
+composer dev                        # servidor + vite em modo dev
+php artisan test                    # todos os testes (PHPUnit)
+php artisan test --filter=NomeDoTeste   # um único teste
+vendor/bin/pint                     # formata o código (vendor/bin/pint --test só verifica)
+npm install && npm run build        # build do frontend
+```
+
+Os testes usam SQLite em memória (`phpunit.xml`). O CI (`.github/workflows/ci.yml`) roda Pint e os testes em cada PR; é a validação exigida antes do merge.
 
 ## Fluxo de PR
 
